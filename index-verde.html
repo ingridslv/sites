@@ -3,20 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Forma Studio. Design e desenvolvimento de landing pages, sites institucionais e projetos digitais sob medida.">
+  <meta name="description" content="Stardust Studio. Design e desenvolvimento de landing pages, sites institucionais e projetos digitais sob medida.">
   <meta name="theme-color" content="#06120c">
-  <title>Forma Studio — Versão verde</title>
+  <title>Stardust Studio — Design e desenvolvimento web</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-stardust-redondo.svg">
   <script>try { if (localStorage.getItem('forma-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
   <link rel="stylesheet" href="styles-verde.css">
   <script src="script.js" defer></script>
+  <script src="hero-cosmos.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <main id="conteudo">
   <div class="hero-shell">
+  <canvas class="cosmos-backdrop" aria-hidden="true"></canvas>
   <header class="site-header" role="banner">
     <div class="wrap nav-inner">
-      <a class="brand" href="#inicio" aria-label="Forma Studio, início"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span>forma<span class="brand-studio">studio</span></a>
+      <a class="brand" href="#inicio" aria-label="Stardust Studio, início"><img class="brand-mark" src="assets/estrela-stardust.png" alt="" width="192" height="192">Stardust <span class="brand-studio">Studio</span></a>
       <nav class="navigation" id="menu" aria-label="Navegação principal">
         <a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#estudio">Estúdio</a><a href="#planos">Planos</a><a class="mobile-contact" href="#contato">Pedir orçamento</a>
       </nav>
@@ -45,7 +48,7 @@
             <span class="laptop-lid">
               <span class="laptop-screen">
                 <span class="screen-ribbons"><i></i><i></i><i></i></span>
-                <span class="screen-top"><span class="screen-logo"><b>F</b> Forma Studio</span><span class="screen-menu">Projetos &nbsp;&nbsp; Serviços &nbsp;&nbsp; Estúdio</span></span>
+                <span class="screen-top"><span class="screen-logo"><img class="mock-brand-mark" src="assets/logo-stardust.png" alt="" width="192" height="192"> Stardust Studio</span><span class="screen-menu">Projetos &nbsp;&nbsp; Serviços &nbsp;&nbsp; Estúdio</span></span>
                 <span class="screen-copy"><strong>Design que<br>transforma.</strong><small>Estratégia, presença digital<br>e novas oportunidades.</small><span class="screen-button">Ver projetos ↗</span></span>
               </span>
             </span>
@@ -54,7 +57,7 @@
           <span class="phone">
             <span class="phone-screen">
               <span class="phone-camera"></span>
-              <span class="phone-logo"><b>F</b> Forma Studio</span>
+              <span class="phone-logo"><img class="mock-brand-mark" src="assets/logo-stardust.png" alt="" width="192" height="192"> Stardust Studio</span>
               <strong>Do desktop<br>ao mobile.</strong>
               <span class="phone-chart"><i></i><i></i><i></i><i></i><i></i></span>
               <span class="phone-button">Conhecer ↗</span>
@@ -73,6 +76,68 @@
     </div>
 
   </div>
+
+    <section class="section differentiators" id="diferenciais" aria-labelledby="differentiators-title">
+      <div class="wrap">
+        <header class="differentiators-heading reveal">
+          <p class="eyebrow"><span class="status-dot"></span> Diferenciais</p>
+          <h2 id="differentiators-title">Mais agilidade em <br>cada <em>etapa.</em></h2>
+          <p>Um processo mais rápido, inteligente e organizado, da estratégia à publicação do seu site.</p>
+        </header>
+        <div class="differentiators-grid">
+          <article class="differentiator-card differentiator-focus reveal">
+            <h3><strong>3x</strong> mais rápido</h3>
+            <p>Entrega mais rápida e sem perder a qualidade</p>
+          </article>
+          <article class="differentiator-card differentiator-momentum reveal">
+            <div class="momentum-heading"><h3>Evolução</h3><span>+312%</span></div>
+            <svg class="momentum-plot" viewBox="0 0 332 170" role="img" aria-label="Gráfico ascendente de janeiro a maio">
+              <defs>
+                <linearGradient id="momentum-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="currentColor" stop-opacity=".36"/>
+                  <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g fill="url(#momentum-fill)">
+                <rect x="5" y="134" width="34" height="36" rx="9"/>
+                <rect x="66" y="107" width="34" height="63" rx="9"/>
+                <rect x="136" y="83" width="34" height="87" rx="9"/>
+                <rect x="211" y="52" width="34" height="118" rx="9"/>
+                <rect x="285" y="14" width="34" height="156" rx="9"/>
+              </g>
+              <path fill="url(#momentum-fill)" opacity=".48" d="M13 135C47 131 61 109 83 108S115 107 132 94s18-10 21-10c31 0 46-20 64-29 7-4 10-2 11-2 42 2 57-33 87-39v156H13Z"/>
+              <path fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" d="M13 135C47 131 61 109 83 108S115 107 132 94s18-10 21-10c31 0 46-20 64-29 7-4 10-2 11-2 42 2 57-33 87-39"/>
+              <g fill="currentColor"><circle cx="13" cy="135" r="5.4"/><circle cx="83" cy="108" r="5.4"/><circle cx="153" cy="84" r="5.4"/><circle cx="228" cy="53" r="5.4"/></g>
+              <circle cx="315" cy="14" r="6.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="3"/>
+            </svg>
+            <div class="momentum-months" aria-hidden="true"><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span></div>
+          </article>
+          <article class="differentiator-card differentiator-care reveal">
+            <span class="differentiator-care-icon" data-icon="chat"></span>
+            <h3>Atendimento próximo, qualidade em cada entrega</h3>
+            <p>Você acompanha o projeto de perto, com comunicação clara e atenção aos detalhes do primeiro contato à publicação.</p>
+          </article>
+          <article class="differentiator-card differentiator-contact reveal">
+            <span class="differentiator-emblem" aria-hidden="true">✦</span>
+            <div><h3>Sites mais bonitos</h3><p>Leves, funcionais e que dão resultado</p></div>
+          </article>
+          <article class="differentiator-card differentiator-process reveal">
+            <div class="briefing-flow">
+              <div class="briefing-flow-heading"><span class="differentiator-emblem" aria-hidden="true">✦</span><div><h3>Etapas do seu site</h3><p>Do briefing à publicação</p></div></div>
+              <ol class="differentiator-checklist">
+                <li>Briefing e estrutura das páginas</li>
+                <li>Design e desenvolvimento</li>
+                <li>Revisão e publicação</li>
+              </ol>
+            </div>
+            <div class="briefing-flow-preview">
+              <span aria-hidden="true"></span><span aria-hidden="true"></span>
+              <div><span aria-hidden="true"></span><a href="#briefing" aria-label="Ir para o briefing"><span data-icon="arrow-right"></span></a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="wrap section" id="projetos" aria-labelledby="projects-title">
       <div class="section-heading reveal">
@@ -97,21 +162,22 @@
 
     <section class="service-section section" id="servicos" aria-labelledby="services-title">
       <div class="wrap">
-        <div class="section-heading reveal">
-          <div><p class="eyebrow"><span data-icon="spark"></span> Serviços</p><h2 id="services-title">Seu objetivo.<br><em>O site certo.</em></h2></div>
-          <p>Da campanha ao site completo, cada projeto começa com o que você quer que a pessoa faça ao chegar à página.</p>
+        <div class="services-heading reveal">
+          <p class="eyebrow"><span data-icon="spark"></span> O QUE FAZEMOS</p>
+          <h2 id="services-title">Ideias que ganham <em>forma</em>.</h2>
+          <p>Do branding ao desenvolvimento web, criamos experiências digitais que traduzem a identidade de cada marca em design, funcionalidade e personalidade.</p>
         </div>
         <div class="service-grid">
           <a class="service-card reveal" href="#contato" data-plan="Landing page">
-            <span class="service-image service-one"><img src="assets/softec.jpg" alt="" loading="lazy" width="1891" height="947"></span>
+            <span class="service-image service-one"><img src="assets/flowsa-landing-page.webp" alt="" loading="lazy" width="706" height="532"></span>
             <span class="service-body"><span><strong>Landing pages</strong><small>Apresente uma oferta e facilite pedidos de orçamento, inscrições ou vendas.</small></span><span class="circle-arrow" data-icon="arrow-up"></span></span>
           </a>
           <a class="service-card reveal" href="#contato" data-plan="Site institucional">
-            <span class="service-image service-two"><img src="assets/neotix.webp" alt="" loading="lazy" width="1280" height="800"></span>
+            <span class="service-image service-two"><img src="assets/keyville-site-institucional.webp" alt="" loading="lazy" width="667" height="445"></span>
             <span class="service-body"><span><strong>Sites institucionais</strong><small>Dê à sua marca um endereço para apresentar serviços, projetos e canais de contato.</small></span><span class="circle-arrow" data-icon="arrow-up"></span></span>
           </a>
           <a class="service-card reveal" href="#contato" data-plan="Projeto sob medida">
-            <span class="service-image service-three"><img src="assets/redesign-verde.webp" alt="" loading="lazy" width="1448" height="1086"></span>
+            <span class="service-image service-three"><img src="assets/eldercare-redesign.webp" alt="" loading="lazy" width="721" height="480"></span>
             <span class="service-body"><span><strong>Redesign e projetos especiais</strong><small>Renove um site existente ou crie uma experiência pensada para o seu negócio.</small></span><span class="circle-arrow" data-icon="arrow-up"></span></span>
           </a>
         </div>
@@ -121,7 +187,7 @@
     <section class="section studio-section" id="estudio" aria-labelledby="studio-title">
       <div class="wrap studio-grid reveal">
         <div class="studio-visual">
-          <img src="assets/redesign-verde.webp" alt="A mesma página da Forma Studio exibida em um notebook e em um celular" width="1448" height="1086" loading="lazy">
+          <img src="assets/mockup-stardust.webp" alt="A mesma página da Stardust Studio exibida em um notebook e em um celular" width="1448" height="1086" loading="lazy">
           <ul class="studio-cards">
             <li class="studio-card studio-card-project"><span data-icon="code"></span><span><strong>Novo projeto</strong><small>Do planejamento ao site no ar.</small></span></li>
             <li class="studio-card studio-card-leads"><span data-icon="target"></span><span><strong>Captação de leads</strong><small>Um caminho claro até o contato.</small></span></li>
@@ -132,13 +198,13 @@
         </div>
         <div class="studio-copy">
           <p class="eyebrow"><span data-icon="spark"></span> Sobre o estúdio</p>
-          <h2 id="studio-title">Bonito de ver.<br><em>Fácil de usar.</em></h2>
-          <p>A Forma Studio une estratégia, design e código para criar sites que apresentam sua marca com clareza e ajudam o visitante a dar o próximo passo.</p>
+          <h2 id="studio-title">Sua próxima grande ideia <br><em>começa aqui.</em></h2>
+          <p>Criamos experiências digitais que transformam ideias em marcas memoráveis. Unimos estratégia, design e tecnologia para desenvolver sites que valorizam seu negócio, fortalecem sua presença digital e transformam visitantes em clientes.</p>
           <a class="button primary studio-link" href="#vantagens">Conhecer as vantagens <span data-icon="arrow-down"></span></a>
           <ul class="studio-highlights">
             <li><span data-icon="pen"></span> Design sob medida</li>
             <li><span data-icon="devices"></span> Otimizado para celular</li>
-            <li><span data-icon="layers"></span> Experiência intuitiva</li>
+            <li class="studio-highlight-ux"><span data-icon="layers"></span> Experiência intuitiva</li>
           </ul>
         </div>
       </div>
@@ -148,14 +214,19 @@
       <div class="wrap advantages-layout">
         <div class="advantages-copy reveal">
           <p class="eyebrow"><span data-icon="spark"></span> Vantagens</p>
-          <h2 id="advantages-title">Pensado para <em>quem visita.</em></h2>
+          <h2 id="advantages-title">Cada detalhe pensado <em>para fazer a diferença.</em></h2>
           <ul class="advantages">
-            <li><span data-icon="target"></span><div><strong>Um próximo passo claro</strong><small>Menus, textos e botões conduzem o visitante até a ação que importa para o seu negócio.</small></div></li>
-            <li><span data-icon="devices"></span><div><strong>Uma experiência fluida em cada tela</strong><small>Layout adaptado ao celular e imagens otimizadas para carregar com leveza.</small></div></li>
-            <li><span data-icon="bolt"></span><div><strong>Uma base que pode crescer</strong><small>Estrutura semântica e fundamentos de SEO para facilitar futuras atualizações.</small></div></li>
+            <li><span data-icon="target"></span><div><strong>Navegação intuitiva, do início à ação</strong><small>Uma estrutura clara e estratégica que facilita a navegação e conduz cada visitante ao que realmente importa.</small></div></li>
+            <li><span data-icon="devices"></span><div><strong>Uma experiência consistente em qualquer tela</strong><small>Design responsivo, carregamento otimizado e uma experiência fluida em celulares, tablets e computadores.</small></div></li>
+            <li><span data-icon="bolt"></span><div><strong>Uma estrutura pronta para evoluir</strong><small>Desenvolvimento organizado, boas práticas de SEO e uma base preparada para acompanhar o crescimento do seu negócio.</small></div></li>
           </ul>
         </div>
         <div class="advantages-visual reveal" aria-hidden="true">
+          <div class="advantage-orbits">
+            <span class="advantage-orbit"><i></i></span>
+            <span class="advantage-orbit"><i></i></span>
+            <span class="advantage-orbit"><i></i></span>
+          </div>
           <div class="advantage-panel advantage-panel-devices">
             <span class="advantage-symbol" data-icon="devices"></span>
             <span><strong>Layout responsivo</strong><small>Desktop, tablet e celular</small></span>
@@ -180,15 +251,12 @@
 
     <section class="responsive-section" id="responsivo" aria-labelledby="responsive-title">
       <div class="wrap responsive-banner reveal">
+        <canvas class="cosmos-backdrop" aria-hidden="true"></canvas>
         <div class="responsive-device" aria-hidden="true">
           <div class="responsive-phone">
             <div class="responsive-phone-screen">
               <span class="responsive-phone-camera"></span>
-              <div class="responsive-phone-brand"><span>F</span> Forma Studio</div>
-              <div class="responsive-phone-intro"><small>DESIGN SOB MEDIDA</small><strong>Seu projeto<br>começa aqui.</strong></div>
-              <div class="responsive-phone-field"><span data-icon="devices"></span><span><b>Tipo de projeto</b><small>Site institucional</small></span></div>
-              <div class="responsive-phone-field"><span data-icon="pen"></span><span><b>Seu objetivo</b><small>Apresentar minha marca</small></span></div>
-              <span class="responsive-phone-button">Ver proposta <span data-icon="arrow-up"></span></span>
+              <img src="assets/stardust-mobile.webp" alt="" width="780" height="1468" loading="lazy">
             </div>
           </div>
         </div>
@@ -201,34 +269,46 @@
       </div>
     </section>
 
-    <section class="wrap section pricing-section" id="planos" aria-labelledby="plans-title">
-      <div class="section-heading reveal">
-        <div><p class="eyebrow"><span data-icon="spark"></span> Planos e valores</p><h2 id="plans-title">Escolha seu <em>ponto de partida.</em></h2></div>
-        <p>Valores estimados para os escopos abaixo. O orçamento final depende do conteúdo, das páginas e das integrações.</p>
-      </div>
-      <div class="pricing-grid">
-        <article class="pricing-card reveal">
-          <h3>Landing page</h3><p class="plan-description">Para divulgar uma oferta ou captar contatos.</p>
-          <p class="price"><small>A partir de</small><strong>R$ 1.490</strong></p>
-          <ul><li>Uma página com seções sob medida</li><li>Layout para celular e desktop</li><li>CTA de contato ou formulário</li></ul>
-          <a class="button outline" href="#contato" data-plan="Landing page">Pedir orçamento <span data-icon="arrow-up"></span></a>
-        </article>
-        <article class="pricing-card featured reveal">
-          <h3>Site institucional</h3><p class="plan-description">Para apresentar sua marca, serviços e projetos.</p>
-          <p class="price"><small>A partir de</small><strong>R$ 2.990</strong></p>
-          <ul><li>Até cinco páginas personalizadas</li><li>Estrutura para busca e compartilhamento</li><li>Formulário e links de contato</li></ul>
-          <a class="button primary" href="#contato" data-plan="Site institucional">Pedir orçamento <span data-icon="arrow-up"></span></a>
-        </article>
-        <article class="pricing-card reveal">
-          <h3>Sob medida</h3><p class="plan-description">Para redesigns, integrações ou escopos especiais.</p>
-          <p class="price"><small>Proposta personalizada</small><strong>Sob consulta</strong></p>
-          <ul><li>Definição de escopo e prioridades</li><li>Componentes e fluxos específicos</li><li>Integrações avaliadas no briefing</li></ul>
-          <a class="button outline" href="#contato" data-plan="Projeto sob medida">Pedir orçamento <span data-icon="arrow-up"></span></a>
-        </article>
+    <section class="section pricing-section" id="planos" aria-labelledby="plans-title">
+      <div class="wrap">
+        <div class="pricing-heading reveal">
+          <p class="eyebrow"><span data-icon="spark"></span> Planos e valores</p>
+          <h2 id="plans-title">Escolha seu <em>ponto de partida.</em></h2>
+          <p>Valores estimados. O orçamento final depende do conteúdo, das páginas e das integrações.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card reveal">
+            <div class="plan-header">
+              <div><h3>Landing page</h3><p class="price"><small>A partir de</small><strong>R$ 500</strong></p></div>
+              <span class="plan-art" data-icon="target"></span>
+            </div>
+            <p class="plan-description">Para divulgar uma oferta ou captar contatos.</p>
+            <ul><li>Uma página com seções sob medida</li><li>Layout para celular e desktop</li><li>CTA de contato ou formulário</li></ul>
+            <a class="button outline" href="#contato" data-plan="Landing page">Pedir orçamento <span data-icon="arrow-up"></span></a>
+          </article>
+          <article class="pricing-card featured reveal">
+            <div class="plan-header">
+              <div><h3>Site institucional</h3><p class="price"><small>A partir de</small><strong>R$ 800</strong></p></div>
+              <span class="plan-art" data-icon="devices"></span>
+            </div>
+            <p class="plan-description">Para apresentar sua marca, serviços e projetos.</p>
+            <ul><li>Até cinco páginas personalizadas</li><li>Estrutura para busca e compartilhamento</li><li>Formulário e links de contato</li></ul>
+            <a class="button primary" href="#contato" data-plan="Site institucional">Pedir orçamento <span data-icon="arrow-up"></span></a>
+          </article>
+          <article class="pricing-card reveal">
+            <div class="plan-header">
+              <div><h3>Sob medida</h3><p class="price"><small>Proposta personalizada</small><strong>Sob consulta</strong></p></div>
+              <span class="plan-art" data-icon="layers"></span>
+            </div>
+            <p class="plan-description">Para redesigns, integrações ou escopos especiais.</p>
+            <ul><li>Definição de escopo e prioridades</li><li>Componentes e fluxos específicos</li><li>Integrações avaliadas no briefing</li></ul>
+            <a class="button outline" href="#contato" data-plan="Projeto sob medida">Pedir orçamento <span data-icon="arrow-up"></span></a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="wrap section faq-section" aria-labelledby="faq-title">
+    <section class="wrap section faq-section" id="perguntas-frequentes" aria-labelledby="faq-title">
       <div class="reveal"><p class="eyebrow"><span data-icon="spark"></span> Perguntas frequentes</p><h2 id="faq-title">Antes de <em>começar.</em></h2></div>
       <div class="faq-list reveal">
         <details><summary>Preciso ter textos e imagens prontos?</summary><p>Você pode começar com uma ideia e algumas referências. Na proposta, definimos quem prepara os textos, quais imagens já existem e quais precisam ser produzidas.</p></details>
@@ -250,7 +330,7 @@
           </div>
           <div class="code-terminal">
             <div class="code-terminal-bar"><span></span><span></span><span></span><small>projeto.js</small></div>
-            <pre><code><span class="code-comment">// Forma Studio</span>
+            <pre><code><span class="code-comment">// Stardust Studio</span>
 <b>const</b> projeto = {
   design: <strong>"sob medida"</strong>,
   responsivo: <b>true</b>,
@@ -263,7 +343,7 @@
         <div class="contact-copy"><p class="eyebrow"><span class="status-dot"></span> Contato</p><h2 id="contact-title">Vamos dar forma<br> ao <em>seu projeto?</em></h2><p>Conte o que você quer colocar no ar. Use o resumo do seu projeto para iniciar a conversa sobre o orçamento.</p><a class="button light-button" href="#briefing">Preencher briefing <span data-icon="arrow-down"></span></a></div>
       </div>
       <div class="briefing reveal" id="briefing">
-        <div><h3>Seu projeto</h3><p>Preencha os campos para gerar um briefing que você pode copiar ou baixar.</p></div>
+        <div><h3>Seu projeto</h3><p id="briefing-instructions">Preencha os campos para gerar um briefing que você pode copiar ou baixar.</p></div>
         <form id="contact-form">
           <div class="form-row">
             <label>Seu nome<input name="name" autocomplete="name" placeholder="Nome e sobrenome" required maxlength="100"></label>
@@ -271,7 +351,7 @@
           </div>
           <label>Tipo de projeto<select name="project" required><option value="">Selecione uma opção</option><option>Landing page</option><option>Site institucional</option><option>Projeto sob medida</option><option>Quero ajuda para escolher</option></select></label>
           <label>O que você quer criar?<textarea name="message" rows="4" placeholder="Conte um pouco sobre seu negócio e o objetivo do site." required maxlength="2500"></textarea></label>
-          <button class="button primary" type="submit">Gerar briefing <span data-icon="arrow-up"></span></button>
+          <button class="button primary" type="submit"><span id="briefing-action-label">Gerar briefing</span><span data-icon="arrow-up"></span></button>
           <p class="form-status" id="form-status" role="status"></p>
           <div class="briefing-result" id="briefing-result" hidden>
             <label>Resumo do projeto<textarea id="briefing-text" rows="6" readonly></textarea></label>
@@ -282,11 +362,47 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="wrap footer-inner">
-    <a class="brand" href="#inicio" aria-label="Forma Studio, início"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span>forma<span class="brand-studio">studio</span></a>
-    <p>Web design e desenvolvimento.</p>
-    <a class="back-top" href="#inicio">Voltar ao topo <span data-icon="arrow-up"></span></a>
-  </div></footer>
+  <footer class="site-footer" id="rodape">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="#inicio" aria-label="Stardust Studio, início"><img class="brand-mark" src="assets/estrela-stardust.png" alt="" width="192" height="192">Stardust <span class="brand-studio">Studio</span></a>
+        <p>Estúdio de design e desenvolvimento web. Criamos sites sob medida para apresentar sua marca e aproximar seu negócio de novos clientes.</p>
+      </div>
+      <nav class="footer-group" aria-labelledby="footer-navigation-title">
+        <h2 id="footer-navigation-title">Institucional</h2>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#estudio">Sobre o estúdio</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#vantagens">Vantagens</a></li>
+          <li><a href="#planos">Planos e valores</a></li>
+        </ul>
+      </nav>
+      <div class="footer-group">
+        <h2>Serviços</h2>
+        <ul>
+          <li><a href="#briefing" data-plan="Landing page">Landing pages</a></li>
+          <li><a href="#briefing" data-plan="Site institucional">Sites institucionais</a></li>
+          <li><a href="#briefing" data-plan="Projeto sob medida">Redesign e projetos sob medida</a></li>
+        </ul>
+      </div>
+      <div class="footer-group footer-contact">
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="#briefing"><span class="footer-link-icon" data-icon="mail"></span><span><strong>Pedir orçamento</strong><small>Conte sobre seu projeto</small></span></a></li>
+          <li><a href="#perguntas-frequentes"><span class="footer-link-icon" data-icon="help"></span><span>Perguntas frequentes</span></a></li>
+          <li id="footer-whatsapp-item" hidden><a id="footer-whatsapp" target="_blank" rel="noopener noreferrer"><span class="footer-link-icon" data-icon="chat"></span><span>WhatsApp</span></a></li>
+          <li id="footer-email-item" hidden><a id="footer-email"><span class="footer-link-icon" data-icon="mail"></span><span>E-mail</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-bottom-inner">
+        <p>© 2026 Stardust Studio. Todos os direitos reservados.</p>
+        <a class="back-top" href="#inicio">Voltar ao topo <span data-icon="arrow-up"></span></a>
+      </div>
+    </div>
+  </footer>
 
   <dialog class="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-top"><p class="eyebrow">Referência de projeto</p><form method="dialog"><button class="icon-button" aria-label="Fechar apresentação"><span data-icon="close"></span></button></form></div>

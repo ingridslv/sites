@@ -8,6 +8,7 @@ const contact = {
 
 const iconPaths = {
   "arrow-up": '<path d="M6 18 18 6M8 6h10v10"/>',
+  "arrow-right": '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   "arrow-down": '<path d="M12 5v14m-6-6 6 6 6-6"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   "chevron-right": '<path d="m9 6 6 6-6 6"/>',
@@ -24,6 +25,8 @@ const iconPaths = {
   code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   people: '<circle cx="12" cy="7" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M6 8a2.5 2.5 0 0 0 0 5m12-5a2.5 2.5 0 0 1 0 5M2 19v-1a4 4 0 0 1 3-4m17 5v-1a4 4 0 0 0-3-4"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4m0 3h.01"/>',
+  chat: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L4 20l.9-4.1a8.5 8.5 0 1 1 15.6-4.4ZM8.5 11.5h7"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
 };
 
@@ -121,6 +124,21 @@ const result = document.querySelector("#briefing-result");
 const resultText = document.querySelector("#briefing-text");
 const sendEmail = document.querySelector("#send-briefing");
 const sendWhatsApp = document.querySelector("#whatsapp-briefing");
+const whatsappNumber = contact.whatsapp.replace(/\D/g, "");
+const hasWhatsApp = /^[1-9]\d{6,14}$/.test(whatsappNumber);
+const whatsappUrl = hasWhatsApp ? "https://wa.me/" + whatsappNumber : "";
+
+if (hasWhatsApp) {
+  document.querySelector("#briefing-instructions").textContent =
+    "Preencha os campos para preparar seu pedido de orçamento. A mensagem abre no WhatsApp para você confirmar o envio.";
+  document.querySelector("#briefing-action-label").textContent = "Continuar no WhatsApp";
+  document.querySelector("#footer-whatsapp").href = whatsappUrl;
+  document.querySelector("#footer-whatsapp-item").hidden = false;
+}
+if (contact.email) {
+  document.querySelector("#footer-email").href = "mailto:" + contact.email;
+  document.querySelector("#footer-email-item").hidden = false;
+}
 
 document.querySelectorAll("[data-project]").forEach((trigger) => {
   trigger.addEventListener("click", () => {
@@ -164,7 +182,7 @@ form.addEventListener("submit", (event) => {
   }
 
   const summary = [
-    "Briefing de site — Forma Studio",
+    "Briefing de site — Stardust Studio",
     "",
     "Nome: " + name,
     "E-mail: " + data.get("email"),
@@ -181,9 +199,12 @@ form.addEventListener("submit", (event) => {
     sendEmail.href = "mailto:" + contact.email + "?subject=" + encodeURIComponent("Orçamento de site — " + name) + "&body=" + encodeURIComponent(summary);
     sendEmail.hidden = false;
   }
-  if (contact.whatsapp) {
-    sendWhatsApp.href = "https://wa.me/" + contact.whatsapp + "?text=" + encodeURIComponent(summary);
+  if (hasWhatsApp) {
+    const messageUrl = whatsappUrl + "?text=" + encodeURIComponent(summary);
+    sendWhatsApp.href = messageUrl;
     sendWhatsApp.hidden = false;
+    formStatus.textContent = "Confirme o envio no WhatsApp. Você também pode reabrir a conversa pelo botão abaixo.";
+    window.open(messageUrl, "_blank", "noopener,noreferrer");
   }
 });
 
@@ -211,18 +232,8 @@ document.querySelector("#download-briefing").addEventListener("click", () => {
   const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "briefing-forma-studio.txt";
+  link.download = "briefing-stardust-studio.txt";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   formStatus.textContent = "Download do briefing iniciado.";
 });
-
-if (window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
-  const heroVisual = document.querySelector(".hero-visual");
-  const heroShell = document.querySelector(".hero-shell");
-  heroVisual.addEventListener("pointermove", (event) => {
-    const bounds = heroShell.getBoundingClientRect();
-    heroShell.style.setProperty("--glow-x", (event.clientX - bounds.left) + "px");
-    heroShell.style.setProperty("--glow-y", (event.clientY - bounds.top) + "px");
-  });
-}
