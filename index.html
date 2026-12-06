@@ -7,6 +7,12 @@
   <meta name="theme-color" content="#06120c">
   <title>Stardust Studio — Design e desenvolvimento web</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-stardust-redondo.svg">
+  <script>
+    // The legacy redirect loads index.html directly to bypass a cached redirect at the directory URL.
+    if (location.protocol !== "file:" && location.pathname.endsWith("/index.html")) {
+      history.replaceState(null, "", "./" + location.search + location.hash);
+    }
+  </script>
   <script>try { if (localStorage.getItem('forma-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
   <link rel="stylesheet" href="styles-verde.css">
   <script src="portfolio.js" defer></script>

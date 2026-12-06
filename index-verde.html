@@ -6,8 +6,7 @@
   <title>Stardust Studio</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-stardust-redondo.svg">
   <script>
-    const home = location.protocol === "file:" ? "./index.html" : "./";
-    location.replace(home + location.search + location.hash);
+    location.replace("./index.html" + location.search + location.hash);
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=./index.html"></noscript>
 </head>
