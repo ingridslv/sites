@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stardust Studio. Design e desenvolvimento de landing pages, sites institucionais e projetos digitais sob medida.">
+  <meta name="theme-color" content="#06120c">
+  <title>Projetos | Stardust Studio</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-stardust-redondo.svg">
+  <script>try { if (localStorage.getItem('forma-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+  <link rel="stylesheet" href="styles-verde.css">
+  <script src="portfolio.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./" data-home-link aria-label="Stardust Studio, início"><img class="brand-mark" src="assets/estrela-stardust.png" alt="" width="192" height="192">Stardust <span class="brand-studio">Studio</span></a>
+      <nav class="navigation" id="menu" aria-label="Navegação principal">
+        <a href="index.html#projetos">Início</a><a href="index.html#servicos">Serviços</a><a href="index.html#contato">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle icon-button" type="button" aria-label="Ativar tema escuro" aria-pressed="false"><span class="theme-moon" data-icon="moon"></span><span class="theme-sun" data-icon="sun"></span></button>
+        <button class="menu-toggle icon-button" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap section" id="conteudo">
+    <header class="section-heading">
+      <div><p class="eyebrow"><span data-icon="spark"></span> Portfólio</p><h1 class="portfolio-title">Todos os <em>projetos.</em></h1></div>
+      <p>Veja os projetos e as referências de design da Stardust Studio.</p>
+    </header>
+    <div class="project-grid" data-project-limit></div>
+    <div class="project-more">
+      <a class="button outline" href="index.html#projetos">Voltar à página inicial</a>
+      <a class="button primary" href="index.html#contato">Pedir orçamento <span data-icon="arrow-up"></span></a>
+    </div>
+  </main>
+  <dialog class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><p class="eyebrow">Referência de projeto</p><form method="dialog"><button class="icon-button" aria-label="Fechar apresentação"><span data-icon="close"></span></button></form></div>
+    <h2 id="dialog-title"></h2><p id="dialog-description"></p>
+    <img id="dialog-image" alt="" hidden>
+    <div id="dialog-scroll-preview" hidden>
+      <p class="preview-hint" id="scroll-preview-hint">Passe o mouse para percorrer a página ou role a prévia manualmente.</p>
+      <div class="project-scroll-window" tabindex="0" role="region" aria-label="Prévia do projeto" aria-describedby="scroll-preview-hint">
+        <div class="project-full-page" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="actions"><a class="button primary" href="#contato" id="dialog-cta">Quero um site assim <span data-icon="arrow-up"></span></a><a class="button outline" id="dialog-link" target="_blank" rel="noopener">Abrir referência <span data-icon="arrow-up"></span></a></div>
+  </dialog>
+</body></html>

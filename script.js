@@ -3,7 +3,7 @@
 // Preencha com seus dados reais para habilitar os botões de envio.
 const contact = {
   email: "",
-  whatsapp: "", // Formato internacional com DDI e DDD, apenas números.
+  whatsapp: "5591980849759", // Formato internacional com DDI e DDD, apenas números.
 };
 
 const iconPaths = {
@@ -25,6 +25,7 @@ const iconPaths = {
   code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   people: '<circle cx="12" cy="7" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M6 8a2.5 2.5 0 0 0 0 5m12-5a2.5 2.5 0 0 1 0 5M2 19v-1a4 4 0 0 1 3-4m17 5v-1a4 4 0 0 0-3-4"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  pin: '<path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4m0 3h.01"/>',
   chat: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L4 20l.9-4.1a8.5 8.5 0 1 1 15.6-4.4ZM8.5 11.5h7"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
@@ -92,148 +93,57 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   root.classList.add("motion-ready");
 }
 
-const projects = {
-  softec: {
-    title: "Softec",
-    description: "Uma referência de landing page para software. A proposta de valor aparece primeiro, com um CTA direto e uma prévia do produto logo abaixo.",
-    image: "assets/softec.jpg",
-    alt: "Landing page Softec com título central, botão de demonstração e gráfico de dados.",
-    link: "assets/softec.jpg",
-    linkText: "Abrir imagem original",
-    plan: "Landing page",
-  },
-  neotix: {
-    title: "Neotix",
-    description: "Uma referência de site institucional de tecnologia, com navegação para várias páginas e uma chamada de contato em destaque. A prévia usa uma ilustração na área de imagem do modelo.",
-    image: "assets/neotix.webp",
-    alt: "Modelo Neotix com menu institucional sobre fundo escuro e ilustração em vidro laranja.",
-    link: "assets/neotix.webp",
-    linkText: "Abrir prévia em tamanho maior",
-    plan: "Site institucional",
-  },
-};
-
-const dialog = document.querySelector(".project-dialog");
-const dialogImage = document.querySelector("#dialog-image");
-const dialogLink = document.querySelector("#dialog-link");
-const dialogCTA = document.querySelector("#dialog-cta");
 const form = document.querySelector("#contact-form");
-const projectField = form.elements.namedItem("project");
-const formStatus = document.querySelector("#form-status");
-const result = document.querySelector("#briefing-result");
-const resultText = document.querySelector("#briefing-text");
-const sendEmail = document.querySelector("#send-briefing");
-const sendWhatsApp = document.querySelector("#whatsapp-briefing");
-const whatsappNumber = contact.whatsapp.replace(/\D/g, "");
-const hasWhatsApp = /^[1-9]\d{6,14}$/.test(whatsappNumber);
-const whatsappUrl = hasWhatsApp ? "https://wa.me/" + whatsappNumber : "";
-
-if (hasWhatsApp) {
-  document.querySelector("#briefing-instructions").textContent =
-    "Preencha os campos para preparar seu pedido de orçamento. A mensagem abre no WhatsApp para você confirmar o envio.";
-  document.querySelector("#briefing-action-label").textContent = "Continuar no WhatsApp";
+if (form) {
+  const projectField = form.elements.namedItem("project");
+  const formStatus = document.querySelector("#form-status");
+  const whatsappUrl = "https://wa.me/" + contact.whatsapp;
   document.querySelector("#footer-whatsapp").href = whatsappUrl;
   document.querySelector("#footer-whatsapp-item").hidden = false;
-}
-if (contact.email) {
-  document.querySelector("#footer-email").href = "mailto:" + contact.email;
-  document.querySelector("#footer-email-item").hidden = false;
-}
-
-document.querySelectorAll("[data-project]").forEach((trigger) => {
-  trigger.addEventListener("click", () => {
-    const project = projects[trigger.dataset.project];
-    document.querySelector("#dialog-title").textContent = project.title;
-    document.querySelector("#dialog-description").textContent = project.description;
-    dialogImage.src = project.image;
-    dialogImage.alt = project.alt;
-    dialogLink.href = project.link;
-    dialogLink.firstChild.textContent = project.linkText + " ";
-    dialogCTA.dataset.plan = project.plan;
-    dialog.showModal();
-  });
-});
-
-function selectPlan(plan) {
-  if (projectField.value === plan) return;
-  projectField.value = plan;
-  projectField.dispatchEvent(new Event("change", { bubbles: true }));
-}
-
-document.querySelectorAll("[data-plan]").forEach((link) => {
-  link.addEventListener("click", () => selectPlan(link.dataset.plan));
-});
-
-dialogCTA.addEventListener("click", () => {
-  selectPlan(dialogCTA.dataset.plan);
-  dialog.close();
-});
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const name = data.get("name").trim();
-  const message = data.get("message").trim();
-
-  if (!name || !message) {
-    formStatus.textContent = "Informe seu nome e descreva seu projeto.";
-    form.elements.namedItem(name ? "message" : "name").focus();
-    return;
-  }
-
-  const summary = [
-    "Briefing de site — Stardust Studio",
-    "",
-    "Nome: " + name,
-    "E-mail: " + data.get("email"),
-    "Tipo de projeto: " + data.get("project"),
-    "",
-    "Sobre o projeto",
-    message,
-  ].join("\n");
-
-  resultText.value = summary;
-  result.hidden = false;
-  formStatus.textContent = "Briefing pronto para compartilhar.";
   if (contact.email) {
-    sendEmail.href = "mailto:" + contact.email + "?subject=" + encodeURIComponent("Orçamento de site — " + name) + "&body=" + encodeURIComponent(summary);
-    sendEmail.hidden = false;
+    document.querySelector("#footer-email").href = "mailto:" + contact.email;
+    document.querySelector("#footer-email-item").hidden = false;
   }
-  if (hasWhatsApp) {
-    const messageUrl = whatsappUrl + "?text=" + encodeURIComponent(summary);
-    sendWhatsApp.href = messageUrl;
-    sendWhatsApp.hidden = false;
-    formStatus.textContent = "Confirme o envio no WhatsApp. Você também pode reabrir a conversa pelo botão abaixo.";
-    window.open(messageUrl, "_blank", "noopener,noreferrer");
-  }
-});
 
-function clearSummary() {
-  result.hidden = true;
-  formStatus.textContent = "";
+  function selectPlan(plan) {
+    if (projectField.value === plan || !Array.from(projectField.options).some((option) => option.value === plan)) return;
+    projectField.value = plan;
+    projectField.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  selectPlan(new URLSearchParams(location.search).get("projeto"));
+
+  document.querySelector("#dialog-cta").addEventListener("click", (event) => selectPlan(event.currentTarget.dataset.plan));
+  document.querySelectorAll("[data-plan]").forEach((link) => {
+    link.addEventListener("click", () => selectPlan(link.dataset.plan));
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = data.get("name").trim();
+    const message = data.get("message").trim();
+
+    if (!name || !message) {
+      formStatus.textContent = "Informe seu nome e descreva seu projeto.";
+      form.elements.namedItem(name ? "message" : "name").focus();
+      return;
+    }
+
+    const summary = [
+      "Olá, Stardust Studio! Quero um orçamento para o meu site.",
+      "",
+      "Nome: " + name,
+      "E-mail: " + data.get("email"),
+      "Tipo de projeto: " + data.get("project"),
+      "",
+      "Sobre o projeto",
+      message,
+    ].join("\n");
+
+    location.assign(whatsappUrl + "?text=" + encodeURIComponent(summary));
+  });
+
+  form.addEventListener("input", () => {
+    formStatus.textContent = "";
+  });
 }
-
-form.addEventListener("input", clearSummary);
-form.addEventListener("change", clearSummary);
-
-document.querySelector("#copy-briefing").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(resultText.value);
-    formStatus.textContent = "Briefing copiado.";
-  } catch {
-    resultText.focus();
-    resultText.select();
-    formStatus.textContent = "Resumo selecionado. Use o comando de copiar do seu dispositivo.";
-  }
-});
-
-document.querySelector("#download-briefing").addEventListener("click", () => {
-  const file = new Blob([resultText.value], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(file);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "briefing-stardust-studio.txt";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  formStatus.textContent = "Download do briefing iniciado.";
-});
