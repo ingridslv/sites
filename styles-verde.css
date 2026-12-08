@@ -19,6 +19,7 @@
   --header: #f4faf5f0;
   --heading-grad: linear-gradient(105deg, #20532a 5%, #0f7039 57%, #157e43);
   --button-grad: linear-gradient(108deg, #20532a, #157e43 70%, #0f7039);
+  --green-card-grad: linear-gradient(135deg, #0b6a35, #157e43);
   --shadow: 0 18px 40px #25a45a0d, 0 3px 8px #239f5709;
   --max: 1296px;
   --gutter: clamp(20px, 4vw, 66px);
@@ -590,6 +591,20 @@ h1 em, h2 em { color: var(--accent-text); font-style: normal; background: var(--
   .advantages-visual { width: min(100%, 510px); margin-inline: auto; padding: 12px 0; }
   .advantage-orbits { inset: -10px 0; }
 }
+@media (max-width: 720px) {
+  [data-theme="dark"] .advantages li {
+    background: var(--green-card-grad);
+    border-color: #afffcb5c;
+    color: #fff;
+  }
+  [data-theme="dark"] .advantages small { color: #deffeb; }
+  [data-theme="dark"] .advantages li > span {
+    background: #a3ffd01c;
+    border-color: #afffcb5c;
+    box-shadow: none;
+    color: #deffeb;
+  }
+}
 @media (max-width: 390px) {
   .advantage-panel-journey { padding-inline: 12px; }
   .advantage-steps [data-icon] { display: none; }
@@ -718,7 +733,7 @@ h1 em, h2 em { color: var(--accent-text); font-style: normal; background: var(--
   min-height: 116px;
   padding: clamp(12px, 1.45vw, 20px);
   border-radius: 13px;
-  background: linear-gradient(135deg, #0b6a35, #157e43);
+  background: var(--green-card-grad);
   color: #fff;
 }
 .featured .plan-header { background: radial-gradient(ellipse at 100% 0%, #20532a, transparent 76%), #09271a; }
